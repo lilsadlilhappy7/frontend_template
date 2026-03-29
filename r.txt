@@ -1,0 +1,9 @@
+﻿30a2daa HEAD@{0}: reset: moving to v1
+30a2daa HEAD@{1}: commit: report from
+8282fd2 HEAD@{2}: commit: update dashboard and insert theme
+4f1cf8e HEAD@{3}: commit: add full admin dashboard system
+80b21a9 HEAD@{4}: checkout: moving from master to v1
+80b21a9 HEAD@{5}: commit: feat: initial commit
+fc691e8 HEAD@{6}: commit: feat: initial commit
+5d104fc HEAD@{7}: commit (initial): Initial commit from Create Next App
+

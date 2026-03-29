@@ -1,12 +1,12 @@
+"use client"
 
+import { useEffect, useState } from "react" // Added hooks
 import {
   LayoutDashboard,
-  BarChart3,
   Users,
   Database,
   FileText,
   Bot,
-  Command,
   ChevronsUpDown,
   LogOut,
   CreditCard,
@@ -14,8 +14,6 @@ import {
   Folder,
   FolderTreeIcon,
   User,
-  Component,
-  icons,
   Layers,
 } from "lucide-react"
 import Link from "next/link"
@@ -39,7 +37,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { ThemeSwitcher } from "@/components/ui/theme-switcher"
+import Image from "next/image"
+import { useParams } from "next/navigation"
+import { Button } from "@/components/ui/button"
+
 
 const homeItems = [
   { title: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
@@ -48,39 +49,63 @@ const homeItems = [
   { title: "Category", icon: Folder, href: "/category" },
   { title: "Subcategory", icon: FolderTreeIcon, href: "/subcategory" },
   { title: "Attributes", icon: Layers, href: "/attribute" },
-
 ]
 
 const documentItems = [
   { title: "Reports", icon: FileText, href: "/report" },
-  { title: "Data Library", icon: Database, href: "/data-library" },
-  { title: "Word Assistant", icon: Bot, href: "/word-assistant" },
+  // { title: "Data Library", icon: Database, href: "/dajs" },
+  // { title: "Word Assistant", icon: Bot, href: "/word-assistant" },
 ]
 
-
-
 export function AppSidebar() {
+  // 1. Add mounted state
+  const [mounted, setMounted] = useState(false)
+  const params = useParams()
+  // 1. Move the lang definition inside the component using it
+  const lang = params?.lang || "en"
+  // 2. Set mounted to true after initial render
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // 3. Return a placeholder or null during server-side rendering
+  // to prevent ID mismatches
+  if (!mounted) {
+    return (
+      <Sidebar collapsible="icon">
+        <SidebarHeader className="p-4" />
+        <SidebarContent />
+        <SidebarFooter className="p-2" />
+      </Sidebar>
+    )
+  }
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="p-4">
         <div className="flex items-center justify-between">
-
-          {/* LEFT SIDE */}
-          <div className="flex items-center gap-2">
+          <Link href={`/${lang}/`} className="flex items-center gap-2">
             <div className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background">
-              <img
+              <Image
                 src="/logo/psa-npic.png"
                 alt="PSA NPIC"
+                width={20}
+                height={20}
                 className="size-5 object-contain"
               />
             </div>
             <span className="font-semibold group-data-[collapsible=icon]:hidden">
               PSA NPIC
             </span>
-          </div>
-          {/* RIGHT SIDE */}
+          </Link>
           <div className="group-data-[collapsible=icon]:hidden">
-            <ThemeSwitcher />
+            <Button
+              size="icon"
+              className="size-8 group-data-[collapsible=icon]:opacity-0 flex items-center justify-center"
+              variant="outline"
+            >
+              <Bell className="size-4" />
+            </Button>
           </div>
         </div>
       </SidebarHeader>
@@ -95,10 +120,12 @@ export function AppSidebar() {
                     <Link href={item.href}>
                       <item.icon className="size-4" />
                       <span>{item.title}</span>
+
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -116,12 +143,6 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -160,10 +181,10 @@ export function AppSidebar() {
               <CreditCard className="mr-2 size-4" />
               Billing
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            {/* <DropdownMenuItem>
               <Bell className="mr-2 size-4" />
               Notifications
-            </DropdownMenuItem>
+            </DropdownMenuItem> */}
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <LogOut className="mr-2 size-4" />
